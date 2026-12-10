@@ -32,8 +32,8 @@ anchorLinks.forEach((link) => {
     const target = document.querySelector(link.getAttribute('href'));
     if (!target) return;
     event.preventDefault();
-    target.scrollIntoView({ behavior: 'smooth' });
     closeMenu();
+    target.scrollIntoView({ behavior: 'smooth' });
   });
 });
 
