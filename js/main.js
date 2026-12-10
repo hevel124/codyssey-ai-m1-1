@@ -137,3 +137,110 @@ form.addEventListener('submit', (event) => {
   formStatus.textContent = '메시지가 전송되었습니다. 감사합니다!';
   form.reset();
 });
+
+// 9. GitHub API: 요청 상태 → Projects 렌더링
+const GITHUB_USER = 'hevel124';
+const API_URL = `https://api.github.com/users/${GITHUB_USER}/repos`;
+const ALL = 'All';
+const NO_LANGUAGE = '기타';
+
+const projectList = document.querySelector('#project-list');
+const projectFilters = document.querySelector('#project-filters');
+const projectState = { status: 'loading', repos: [], language: ALL };
+
+const escapeHTML = (text) => String(text)
+  .replaceAll('&', '&amp;')
+  .replaceAll('<', '&lt;')
+  .replaceAll('>', '&gt;')
+  .replaceAll('"', '&quot;')
+  .replaceAll("'", '&#39;');
+
+const getLanguage = ({ language }) => language ?? NO_LANGUAGE;
+
+const createCard = ({ name, html_url: url, description, language, stargazers_count: stars }) => `
+  <article class="card project-card">
+    <h3><a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(name)}</a></h3>
+    <p>${escapeHTML(description ?? '설명이 없습니다.')}</p>
+    <p class="project-meta">
+      <span>${escapeHTML(language ?? NO_LANGUAGE)}</span>
+      <span>★ ${stars}</span>
+    </p>
+  </article>
+`;
+
+const renderFilters = () => {
+  if (projectState.status !== 'success') {
+    projectFilters.innerHTML = '';
+    return;
+  }
+  const languages = [ALL, ...new Set(projectState.repos.map(getLanguage))];
+  projectFilters.innerHTML = languages.map((language) => `
+    <button type="button" class="filter-btn${language === projectState.language ? ' active' : ''}" data-language="${escapeHTML(language)}">${escapeHTML(language)}</button>
+  `).join('');
+};
+
+const renderProjects = () => {
+  const { status, repos, language } = projectState;
+
+  if (status === 'loading') {
+    projectList.innerHTML = '<div class="status-message"><span class="spinner"></span><p>로딩 중...</p></div>';
+    return;
+  }
+
+  if (status === 'error') {
+    projectList.innerHTML = `
+      <div class="status-message">
+        <p>프로젝트를 불러올 수 없습니다</p>
+        <button type="button" class="btn retry-btn">다시 시도</button>
+      </div>
+    `;
+    return;
+  }
+
+  const visibleRepos = language === ALL ? repos : repos.filter((repo) => getLanguage(repo) === language);
+  if (visibleRepos.length === 0) {
+    projectList.innerHTML = '<div class="status-message"><p>표시할 프로젝트가 없습니다</p></div>';
+    return;
+  }
+
+  projectList.innerHTML = visibleRepos.map(createCard).join('');
+};
+
+const render = () => {
+  renderFilters();
+  renderProjects();
+};
+
+const loadProjects = async () => {
+  projectState.status = 'loading';
+  render();
+
+  try {
+    const response = await fetch(API_URL);
+    if (!response.ok) {
+      throw new Error(`GitHub API 응답 오류: ${response.status}`);
+    }
+    const repos = await response.json();
+    projectState.repos = repos;
+    projectState.language = ALL;
+    projectState.status = repos.length === 0 ? 'empty' : 'success';
+  } catch (error) {
+    console.error(error);
+    projectState.status = 'error';
+  }
+
+  render();
+};
+
+projectList.addEventListener('click', ({ target }) => {
+  if (target.closest('.retry-btn')) loadProjects();
+});
+
+projectFilters.addEventListener('click', ({ target }) => {
+  const button = target.closest('.filter-btn');
+  if (!button) return;
+  projectState.language = button.dataset.language;
+  render();
+});
+
+loadProjects();
