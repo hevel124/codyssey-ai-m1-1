@@ -1,2 +1,1 @@
-const title = document.querySelector('.check');
-title.textContent = 'CSS·JS 연결 확인 완료';
+// 인터랙션은 4번 그룹부터 추가한다.

@@ -8,6 +8,69 @@
   <script src="js/main.js" defer></script>
 </head>
 <body>
-  <h1 class="check">연결 확인 전</h1>
+  <header class="site-header">
+    <nav class="nav">
+      <a href="#hero" class="logo">[이름]</a>
+      <ul class="nav-menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section id="hero" class="hero">
+      <h1>안녕하세요!</h1>
+      <p>저는 [이름]입니다. 웹 프론트엔드를 공부하고 있습니다.</p>
+      <a href="#projects" class="btn">프로젝트 보기</a>
+      <a href="#contact" class="btn btn-outline">연락하기</a>
+    </section>
+    <section id="about" class="about">
+      <h2>About</h2>
+      <img src="images/profile.png" alt="[이름]의 프로필 사진" class="profile-img">
+      <p>[자기소개 2~3문장]</p>
+    </section>
+    <section id="skills" class="skills">
+      <h2>Skills</h2>
+      <article class="skill-group">
+        <h3>Frontend</h3>
+        <ul>
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>JavaScript</li>
+        </ul>
+      </article>
+      <article class="skill-group">
+        <h3>Tools</h3>
+        <ul>
+          <li>Git · GitHub</li>
+          <li>VS Code</li>
+        </ul>
+      </article>
+    </section>
+    <section id="projects" class="projects">
+      <h2>Projects</h2>
+      <div id="project-list" class="project-list"></div>
+    </section>
+    <section id="contact" class="contact">
+      <h2>Contact</h2>
+      <form id="contact-form" class="contact-form">
+        <label for="name">이름</label>
+        <input type="text" id="name" name="name">
+        <label for="email">이메일</label>
+        <input type="email" id="email" name="email">
+        <label for="message">메시지</label>
+        <textarea id="message" name="message" rows="5"></textarea>
+        <button type="submit" class="btn">보내기</button>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>&copy; 2026 [이름]</p>
+    <ul class="social-links">
+      <li><a href="https://github.com/hevel124" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+    </ul>
+  </footer>
 </body>
 </html>
