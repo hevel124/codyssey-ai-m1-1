@@ -59,14 +59,18 @@
     </section>
     <section id="contact" class="contact">
       <h2>Contact</h2>
-      <form id="contact-form" class="contact-form">
+      <form id="contact-form" class="contact-form" novalidate>
         <label for="name">이름</label>
-        <input type="text" id="name" name="name">
+        <input type="text" id="name" name="name" required aria-describedby="name-error">
+        <p id="name-error" class="error-message" aria-live="polite"></p>
         <label for="email">이메일</label>
-        <input type="email" id="email" name="email">
+        <input type="email" id="email" name="email" required aria-describedby="email-error">
+        <p id="email-error" class="error-message" aria-live="polite"></p>
         <label for="message">메시지</label>
-        <textarea id="message" name="message" rows="5"></textarea>
+        <textarea id="message" name="message" rows="5" required aria-describedby="message-error"></textarea>
+        <p id="message-error" class="error-message" aria-live="polite"></p>
         <button type="submit" class="btn">보내기</button>
+        <p class="form-status" aria-live="polite"></p>
       </form>
     </section>
   </main>

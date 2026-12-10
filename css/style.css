@@ -7,6 +7,8 @@
   --color-primary: #2563eb;
   --color-primary-hover: #1d4ed8;
   --color-border: #e5e7eb;
+  --color-error: #dc2626;
+  --color-success: #16a34a;
   --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.14);
   --font-base: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
@@ -27,6 +29,8 @@
   --color-primary: #60a5fa;
   --color-primary-hover: #93c5fd;
   --color-border: #374151;
+  --color-error: #f87171;
+  --color-success: #4ade80;
   --shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
   --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.7);
 }
@@ -206,6 +210,23 @@ img {
 
 .contact-form .btn {
   align-self: flex-start;
+}
+
+.contact-form .invalid {
+  border-color: var(--color-error);
+}
+
+.error-message {
+  min-height: 1.2em;
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-error);
+}
+
+.form-status {
+  margin: 0;
+  font-weight: 700;
+  color: var(--color-success);
 }
 
 .site-footer {

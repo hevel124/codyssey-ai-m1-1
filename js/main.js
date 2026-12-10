@@ -86,3 +86,54 @@ sections.forEach((section) => {
   section.classList.add('fade-in');
   observer.observe(section);
 });
+
+// 8. 폼 UX: 유효성 상태 → 에러 메시지 렌더링
+const form = document.querySelector('#contact-form');
+const formStatus = document.querySelector('.form-status');
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const validators = {
+  name: (value) => (value ? '' : '이름을 입력해 주세요.'),
+  email: (value) => {
+    if (!value) return '이메일을 입력해 주세요.';
+    return EMAIL_PATTERN.test(value) ? '' : '이메일 형식이 올바르지 않습니다. (예: name@example.com)';
+  },
+  message: (value) => (value ? '' : '메시지를 입력해 주세요.'),
+};
+
+const formErrors = { name: '', email: '', message: '' };
+
+const validateField = ({ name, value }) => {
+  formErrors[name] = validators[name](value.trim());
+};
+
+const renderFormErrors = () => {
+  Object.entries(formErrors).forEach(([name, message]) => {
+    const field = form.elements[name];
+    document.querySelector(`#${name}-error`).textContent = message;
+    field.classList.toggle('invalid', message !== '');
+    field.setAttribute('aria-invalid', String(message !== ''));
+  });
+};
+
+form.addEventListener('input', ({ target }) => {
+  if (!(target.name in validators)) return;
+  validateField(target);
+  renderFormErrors();
+  formStatus.textContent = '';
+});
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  Object.keys(formErrors).forEach((name) => validateField(form.elements[name]));
+  renderFormErrors();
+
+  const isValid = Object.values(formErrors).every((message) => message === '');
+  if (!isValid) {
+    formStatus.textContent = '';
+    return;
+  }
+
+  formStatus.textContent = '메시지가 전송되었습니다. 감사합니다!';
+  form.reset();
+});
