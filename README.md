@@ -102,11 +102,11 @@ VS Code에서 폴더를 열고 Live Server 확장의 **Go Live**로 실행. 배�
 - 선택 기준: 한 줄로 늘어놓고 정렬하면 Flexbox, 여러 줄에 걸쳐 칸을 맞춰야 하면 Grid.
 - 이 프로젝트:
   - Flexbox: 네비게이션(`justify-content: space-between`으로 로고는 왼쪽, 메뉴는 오른쪽), Skills, 언어 필터 버튼, 문의 폼
-  - Grid: 프로젝트 카드 목록. `repeat(auto-fit, minmax(250px, 1fr))`로 칸 폭을 250px 이상으로 두고, 화면 폭에 들어가는 만큼 칸 수를 자동으로 정함
+  - Grid: 프로젝트 카드 목록. `repeat(auto-fit, minmax(250px, 1fr))`: 칸 하나의 폭을 최소 250px로 두고, 화면 폭에 들어가는 만큼 칸 수를 자동으로 정함. `1fr`은 남는 폭을 칸끼리 똑같이 나눠 가진다는 뜻
 
 ### 3. querySelector로 DOM을 선택하고 addEventListener로 이벤트를 연결하는 흐름
 
-- 개념: DOM은 브라우저가 HTML을 읽어 만든 객체 구조로, JavaScript는 DOM을 통해 화면의 요소를 읽고 바꿈. 이벤트는 클릭·입력처럼 브라우저에서 일어난 일.
+- 개념: DOM은 브라우저가 HTML을 읽어, 태그 하나하나를 JavaScript가 다룰 수 있는 객체로 만들어 둔 것. JavaScript가 이 객체의 글자·클래스를 바꾸면 화면도 바뀜. 이벤트는 클릭·입력처럼 브라우저에서 일어난 일.
 - 흐름: 바꿀 요소 찾기 → 이벤트가 일어나면 실행할 함수 등록 → 함수가 요소를 변경.
   1. 찾기: `document.querySelector('.hamburger')`는 CSS 선택자(CSS에서 요소를 고르는 표현)에 맞는 첫 번째 요소를 반환. 여러 개를 찾을 때는 `querySelectorAll`.
   2. 등록: `hamburger.addEventListener('click', 함수)`는 "이 요소에서 click이 일어나면 이 함수를 실행"을 등록. HTML 태그에 `onclick`을 적지 않고 JS 파일에서 연결해 HTML과 JS를 분리.
@@ -114,20 +114,63 @@ VS Code에서 폴더를 열고 Live Server 확장의 **Go Live**로 실행. 배�
 
 ### 4. 화살표 함수, 구조분해 할당, 배열 메서드(map/filter)가 필요한 이유와 사용법
 
-| 문법 | 무엇인가 | 이 프로젝트에서 쓴 곳 |
-|---|---|---|
-| 화살표 함수 | `function` 대신 `=>`로 함수를 짧게 쓰는 문법. `this`를 따로 갖지 않는 등 일반 함수와 다른 점이 있음 | 이벤트 처리 함수 `hamburger.addEventListener('click', () => { … })` |
-| 구조분해 할당 | 객체나 배열에서 필요한 값만 골라 한 번에 변수로 꺼내는 문법 | `const { status, repos, language } = projectState` |
-| `map` | 배열의 각 항목을 함수로 바꾼 결과로 새 배열을 만듦 | 저장소 배열 → 카드 HTML 배열 `visibleRepos.map(createCard)` |
-| `filter` | 조건을 통과한 항목만 담은 새 배열을 만듦 | 고른 언어의 저장소만 남김 `repos.filter((repo) => getLanguage(repo) === language)` |
+#### 화살표 함수
 
-- 필요한 이유: 반복문과 임시 변수 없이 "무엇으로 바꿀지·무엇을 남길지"만 쓰면 되어 코드가 짧음. `map`·`filter`는 원본 배열을 바꾸지 않으므로, 받아 온 저장소 목록(`projectState.repos`)을 그대로 두고 언어만 바꿔 다시 그릴 수 있음.
+- 무엇: `function` 키워드 대신 `=>` 기호로 함수를 짧게 쓰는 문법. `this`가 가리키는 대상 등 일부 동작이 일반 함수와 달라서, 모든 함수를 화살표 함수로 바꿀 수는 없음.
+
+```js
+const add = function (a, b) { return a + b; };   // 일반 함수
+const addArrow = (a, b) => a + b;                  // 화살표 함수 (같은 동작)
+```
+
+- 이 프로젝트: 클릭 등 이벤트가 일어날 때 실행할 함수를 짧게 쓸 때 사용. 예: `hamburger.addEventListener('click', () => { … })`
+
+#### 구조분해 할당
+
+- 무엇: 객체(여러 값을 이름과 함께 묶은 것)나 배열에서 필요한 값을 꺼내, 변수 여러 개에 한 줄로 담는 문법.
+
+```js
+// 구조분해 없이: 한 줄에 하나씩 꺼냄
+const status = projectState.status;
+const repos = projectState.repos;
+const language = projectState.language;
+
+// 구조분해: 같은 일을 한 줄로
+const { status, repos, language } = projectState;
+```
+
+- 이 프로젝트: 프로젝트 목록을 그리는 `renderProjects()`에서 상태 값 3개를 꺼낼 때 사용.
+
+#### map
+
+- 무엇: 배열의 항목을 하나씩 함수에 넣고, 함수가 돌려준 값을 순서대로 모아 새 배열을 만드는 메서드. 원래 배열은 바뀌지 않음.
+
+```js
+[1, 2, 3].map((n) => n * 10);   // 1→10, 2→20, 3→30 이므로 결과는 [10, 20, 30]
+```
+
+- 이 프로젝트: `createCard`는 저장소 하나를 받아 카드 한 장의 HTML을 돌려주는 함수. `visibleRepos.map(createCard)`는 저장소 목록을 카드 HTML 목록으로 바꿈.
+
+#### filter
+
+- 무엇: 배열의 항목을 하나씩 함수에 넣고, 함수가 참(true)을 돌려준 항목만 모아 새 배열을 만드는 메서드. 원래 배열은 바뀌지 않음.
+
+```js
+[1, 2, 3, 4].filter((n) => n % 2 === 0);   // 짝수만 참이므로 결과는 [2, 4]
+```
+
+- 이 프로젝트: 언어 버튼에서 고른 언어와 같은 저장소만 남김. `repos.filter((repo) => getLanguage(repo) === language)`
+
+#### 필요한 이유
+
+- `for` 반복문으로 쓰면 빈 배열 만들기, 항목 하나씩 꺼내기, 조건 검사 후 넣기를 모두 직접 써야 함. `map`·`filter`는 "무엇으로 바꿀지", "무엇을 남길지"만 쓰면 되어 코드가 짧고 읽기 쉬움.
+- 원래 배열을 바꾸지 않으므로, GitHub에서 받은 전체 목록(`projectState.repos`)을 그대로 둔 채 언어 버튼을 누를 때마다 다시 골라 그릴 수 있음.
 
 ### 5. fetch와 async/await로 비동기 데이터를 가져오고 상태를 UI로 표현한 방법
 
 - 비동기: 오래 걸리는 작업의 결과를 기다리는 동안 다른 코드를 먼저 실행하고, 결과가 오면 이어서 처리하는 방식. 네트워크 요청은 언제 끝날지 모르므로 화면이 멈추지 않게 이 방식을 씀.
 - `fetch`: 네트워크로 요청을 보내고, 응답을 Promise(나중에 성공 또는 실패로 결과가 정해지는 객체)로 돌려주는 함수.
-- `async`/`await`: `async` 함수는 항상 Promise를 반환. 그 안에서 `await`는 Promise의 결과가 나올 때까지 그 함수만 멈췄다가 다음 줄을 실행.
+- `async`/`await`: `async`를 붙인 함수 안에서는 `await`를 쓸 수 있음. `await fetch(…)`처럼 쓰면 응답이 올 때까지 그 함수만 기다렸다가 다음 줄을 실행하고, 그동안 스크롤·클릭 같은 페이지의 다른 동작은 그대로 됨. `async` 함수는 결과를 항상 Promise로 돌려줌.
 - 이 프로젝트(`loadProjects`): GitHub API로 저장소 목록을 요청하고, 결과에 따라 `projectState.status`를 바꾼 뒤 `render()`로 화면을 그림.
 
 | 상태 | 언제 | 화면 |
@@ -137,7 +180,7 @@ VS Code에서 폴더를 열고 Live Server 확장의 **Go Live**로 실행. 배�
 | `empty` | 받은 배열이 비어 있음 | "표시할 프로젝트가 없습니다" |
 | `error` | 네트워크 오류, 또는 `response.ok`가 거짓(요청 횟수 초과 403 등) | "프로젝트를 불러올 수 없습니다"와 "다시 시도" 버튼 |
 
-- `fetch`는 서버가 거절한 응답(403 등)도 실패로 보지 않으므로, `response.ok`를 검사해 직접 에러를 던지고 `try/catch`의 `catch`에서 `error` 상태로 바꿈.
+- `fetch`는 서버가 거절한 응답(403 등)도 실패로 보지 않으므로, `response.ok`(응답이 성공인지 나타내는 값)가 거짓이면 `throw`로 직접 에러를 일으킴. 에러가 나면 `try` 블록의 나머지는 건너뛰고 `catch` 블록이 실행되어 `error` 상태로 바꿈.
 
 ### 6. 하나의 기능에서 이벤트 → 상태 변경 → DOM 업데이트의 연결
 
