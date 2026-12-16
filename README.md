@@ -46,10 +46,6 @@ $ cd codyssey-ai-m1-1
 
 VS Code에서 폴더를 열고 Live Server 확장의 **Go Live**로 실행. 배포 사이트는 위 URL에서 바로 확인 가능.
 
-개발 환경: VS Code + Live Server. 파일을 저장하면 브라우저가 자동으로 새로 고쳐지는 실시간 개발 환경.
-
-![Live Server 실행 화면](screenshots/01-live-server.png)
-
 ## 기준값
 
 | 항목 | 값 | 위치 |
