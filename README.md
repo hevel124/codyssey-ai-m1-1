@@ -14,7 +14,7 @@
 | 구분 | 내용 |
 |---|---|
 | HTML | 시맨틱 태그(`header`·`nav`·`main`·`section`·`article`·`footer`), `label`의 for-id 연결, 이미지 `alt` |
-| CSS | CSS 변수(`:root`, `[data-theme="dark"]`), Flexbox(네비게이션), Grid(`auto-fit`·`minmax`, 프로젝트 카드), 모바일 퍼스트 미디어 쿼리(768px·1024px), hover·transition·box-shadow |
+| CSS | CSS 변수(`:root`, `[data-theme="dark"]`), Flexbox(네비게이션·Skills·언어 필터·문의 폼), Grid(`auto-fit`·`minmax`, 프로젝트 카드), 모바일 퍼스트 미디어 쿼리(768px·1024px), hover·transition·box-shadow |
 | JavaScript | `querySelector`·`querySelectorAll`, `classList`, `addEventListener`(click·submit·scroll·input), `preventDefault`, 화살표 함수, 템플릿 리터럴, 구조분해 할당, `map`·`filter`·`forEach`, `fetch`·`async/await`·`try/catch`, `localStorage`, Intersection Observer |
 | 배포 | GitHub Pages (`main` 브랜치 루트) |
 | 확인 브라우저 | Chrome 158 |
@@ -83,43 +83,67 @@ VS Code에서 폴더를 열고 Live Server 확장의 **Go Live**로 실행. 배�
 
 ## 과제 목표 정리
 
+항목마다 "개념 → 이 프로젝트에서 쓴 방법" 순서.
+
 ### 1. 시맨틱 태그를 쓰는 이유와 구조 설계 기준
 
-- 이유: 시맨틱 태그는 화면 모양이 아니라 "이 영역이 무엇인지"를 표시. 화면 낭독기는 `nav`로 메뉴 위치를 알리고, 검색 엔진은 `main`·`section`으로 본문 구조를 파악. `div`만 쓰면 이 정보가 사라짐.
-- 설계 기준: 페이지 공통 영역은 `header`(로고·메뉴, 안에 `nav`) · `main`(본문) · `footer`(저작권·링크). 본문은 주제 하나당 `section` 하나(Hero·About·Skills·Projects·Contact)에 `id`를 붙여 앵커 이동 대상으로 사용. 따로 떼어도 뜻이 통하는 묶음(Skills 분야별 묶음, 프로젝트 카드 1장)은 `article`. 의미 없는 묶음 상자(카드가 들어갈 자리)만 `div`.
+- 개념: 시맨틱 태그는 `header`(머리말)·`nav`(메뉴)·`main`(본문)처럼 태그 이름이 "이 영역이 무엇인지"를 나타내는 HTML 태그.
+- 쓰는 이유: 화면 낭독기(화면 내용을 소리로 읽어 주는 프로그램)와 검색 엔진이 태그 이름을 보고 메뉴와 본문 위치를 파악. 모든 영역을 `div`(이름 없는 상자)로 만들면 이 정보가 없음.
+- 설계 기준:
+  - 페이지 맨 위·본문·맨 아래는 `header`·`main`·`footer`, 메뉴는 `header` 안의 `nav`
+  - 주제 하나(Hero·About·Skills·Projects·Contact)는 `section` 하나. `id`를 붙여 메뉴를 누르면 이동할 위치로 사용
+  - 따로 떼어도 뜻이 통하는 묶음(Skills 분야별 묶음, 프로젝트 카드 1장)은 `article`
+  - 의미 없는 묶음 상자(카드가 들어갈 자리 등)만 `div`
 
 ### 2. Flexbox와 Grid의 차이와 선택 기준
 
-- Flexbox: 한 방향(가로 또는 세로)으로 요소를 늘어놓는 배치. 네비게이션처럼 한 줄 안에서 "로고는 왼쪽, 메뉴는 오른쪽"을 정할 때 사용(`justify-content: space-between`).
-- Grid: 가로와 세로 칸을 함께 정하는 배치. 프로젝트 카드처럼 여러 줄·여러 칸을 같은 폭으로 맞출 때 사용. `repeat(auto-fit, minmax(250px, 1fr))`로 화면 폭에 따라 1~4칸으로 자동 변경.
-- 선택 기준: 한 줄 정렬이면 Flexbox, 줄과 칸을 함께 맞추면 Grid.
+- Flexbox: 항목을 한 방향(가로 또는 세로)으로 늘어놓고, 남는 공간에 맞춰 항목 크기를 늘이거나 줄이고, 정렬하는 배치 방식. 항목이 넘쳐 다음 줄로 내려가도 줄마다 따로 배치되므로 윗줄과 아랫줄의 항목 폭이 다를 수 있음.
+- Grid: 열(세로 칸)과 행(가로 줄)을 먼저 정하고 항목을 그 칸에 넣는 배치 방식. 줄이 바뀌어도 위아래 항목의 폭이 같음.
+- 선택 기준: 한 줄로 늘어놓고 정렬하면 Flexbox, 여러 줄에 걸쳐 칸을 맞춰야 하면 Grid.
+- 이 프로젝트:
+  - Flexbox: 네비게이션(`justify-content: space-between`으로 로고는 왼쪽, 메뉴는 오른쪽), Skills, 언어 필터 버튼, 문의 폼
+  - Grid: 프로젝트 카드 목록. `repeat(auto-fit, minmax(250px, 1fr))`로 칸 폭을 250px 이상으로 두고, 화면 폭에 들어가는 만큼 칸 수를 자동으로 정함
 
 ### 3. querySelector로 DOM을 선택하고 addEventListener로 이벤트를 연결하는 흐름
 
-1. `document.querySelector('.hamburger')`로 CSS 선택자에 맞는 요소를 찾아 변수에 저장(여러 개는 `querySelectorAll`).
-2. `요소.addEventListener('click', 함수)`로 "이 요소에서 click이 일어나면 이 함수를 실행"을 등록. HTML의 `onclick` 속성 대신 사용해 HTML과 JS를 분리.
-3. 이벤트가 일어나면 함수가 `classList`·`textContent`·`innerHTML`로 화면을 변경. 예: 햄버거 click → `navMenu.classList.toggle('active')` → CSS가 메뉴를 표시.
+- 개념: DOM은 브라우저가 HTML을 읽어 만든 객체 구조로, JavaScript는 DOM을 통해 화면의 요소를 읽고 바꿈. 이벤트는 클릭·입력처럼 브라우저에서 일어난 일.
+- 흐름: 바꿀 요소 찾기 → 이벤트가 일어나면 실행할 함수 등록 → 함수가 요소를 변경.
+  1. 찾기: `document.querySelector('.hamburger')`는 CSS 선택자(CSS에서 요소를 고르는 표현)에 맞는 첫 번째 요소를 반환. 여러 개를 찾을 때는 `querySelectorAll`.
+  2. 등록: `hamburger.addEventListener('click', 함수)`는 "이 요소에서 click이 일어나면 이 함수를 실행"을 등록. HTML 태그에 `onclick`을 적지 않고 JS 파일에서 연결해 HTML과 JS를 분리.
+  3. 변경: 함수가 `classList`·`textContent`·`innerHTML`로 요소를 변경. 예: 햄버거 버튼 click → `navMenu.classList.toggle('active')` → CSS가 메뉴를 표시.
 
 ### 4. 화살표 함수, 구조분해 할당, 배열 메서드(map/filter)가 필요한 이유와 사용법
 
-- 화살표 함수: 이벤트 처리 함수처럼 짧은 함수를 `() => { … }`로 간결하게 작성. 예: `hamburger.addEventListener('click', () => { … })`.
-- 구조분해 할당: 객체·배열에서 필요한 값만 이름을 붙여 한 번에 꺼냄. 예: `const { status, repos, language } = projectState`, GitHub 저장소 객체에서 `({ name, html_url: url, description })`.
-- `map`: 배열의 각 항목을 다른 값으로 바꾼 새 배열을 만듦. GitHub 저장소 배열 → 카드 HTML 문자열 배열(`repos.map(createCard)`).
-- `filter`: 조건에 맞는 항목만 남긴 새 배열을 만듦. 선택한 언어의 저장소만 표시(`repos.filter((repo) => … === language)`).
-- 필요한 이유: 반복문과 임시 변수 없이 "무엇으로 바꿀지·무엇을 남길지"만 쓰므로 코드가 짧고 원본 배열을 바꾸지 않음.
+| 문법 | 무엇인가 | 이 프로젝트에서 쓴 곳 |
+|---|---|---|
+| 화살표 함수 | `function` 대신 `=>`로 함수를 짧게 쓰는 문법. `this`를 따로 갖지 않는 등 일반 함수와 다른 점이 있음 | 이벤트 처리 함수 `hamburger.addEventListener('click', () => { … })` |
+| 구조분해 할당 | 객체나 배열에서 필요한 값만 골라 한 번에 변수로 꺼내는 문법 | `const { status, repos, language } = projectState` |
+| `map` | 배열의 각 항목을 함수로 바꾼 결과로 새 배열을 만듦 | 저장소 배열 → 카드 HTML 배열 `visibleRepos.map(createCard)` |
+| `filter` | 조건을 통과한 항목만 담은 새 배열을 만듦 | 고른 언어의 저장소만 남김 `repos.filter((repo) => getLanguage(repo) === language)` |
+
+- 필요한 이유: 반복문과 임시 변수 없이 "무엇으로 바꿀지·무엇을 남길지"만 쓰면 되어 코드가 짧음. `map`·`filter`는 원본 배열을 바꾸지 않으므로, 받아 온 저장소 목록(`projectState.repos`)을 그대로 두고 언어만 바꿔 다시 그릴 수 있음.
 
 ### 5. fetch와 async/await로 비동기 데이터를 가져오고 상태를 UI로 표현한 방법
 
-- `async` 함수 안에서 `await fetch(API_URL)`로 응답을 기다리고, `await response.json()`으로 저장소 배열을 받음. 기다리는 동안에도 화면은 멈추지 않음.
-- 요청 전 상태를 `loading`으로 바꿔 스피너와 "로딩 중..." 표시.
-- 응답 성공 시 배열이 있으면 `success`(카드 목록), 비어 있으면 `empty`("표시할 프로젝트가 없습니다").
-- `response.ok`가 아니면(레이트 리밋 403 포함) 에러를 던지고, `try/catch`의 `catch`에서 `error`로 변경 → "프로젝트를 불러올 수 없습니다"와 "다시 시도" 버튼 표시. 네트워크 오류도 같은 `catch`에서 처리.
+- 비동기: 오래 걸리는 작업의 결과를 기다리는 동안 다른 코드를 먼저 실행하고, 결과가 오면 이어서 처리하는 방식. 네트워크 요청은 언제 끝날지 모르므로 화면이 멈추지 않게 이 방식을 씀.
+- `fetch`: 네트워크로 요청을 보내고, 응답을 Promise(나중에 성공 또는 실패로 결과가 정해지는 객체)로 돌려주는 함수.
+- `async`/`await`: `async` 함수는 항상 Promise를 반환. 그 안에서 `await`는 Promise의 결과가 나올 때까지 그 함수만 멈췄다가 다음 줄을 실행.
+- 이 프로젝트(`loadProjects`): GitHub API로 저장소 목록을 요청하고, 결과에 따라 `projectState.status`를 바꾼 뒤 `render()`로 화면을 그림.
+
+| 상태 | 언제 | 화면 |
+|---|---|---|
+| `loading` | 요청 직전 | 스피너와 "로딩 중..." |
+| `success` | 받은 배열에 저장소가 있음 | 프로젝트 카드 목록 |
+| `empty` | 받은 배열이 비어 있음 | "표시할 프로젝트가 없습니다" |
+| `error` | 네트워크 오류, 또는 `response.ok`가 거짓(요청 횟수 초과 403 등) | "프로젝트를 불러올 수 없습니다"와 "다시 시도" 버튼 |
+
+- `fetch`는 서버가 거절한 응답(403 등)도 실패로 보지 않으므로, `response.ok`를 검사해 직접 에러를 던지고 `try/catch`의 `catch`에서 `error` 상태로 바꿈.
 
 ### 6. 하나의 기능에서 이벤트 → 상태 변경 → DOM 업데이트의 연결
 
-다크 모드 기준:
-1. 이벤트: 테마 버튼 click.
-2. 상태 변경: `theme`을 `light` ↔ `dark`로 바꾸고 `localStorage`에 저장.
-3. DOM 업데이트: `renderTheme()`이 `theme`을 읽어 `<html>`에 `data-theme="dark"`를 붙이거나 떼고 버튼 글자 변경 → CSS 변수가 바뀌어 전체 색상 변경.
-
-페이지를 다시 열면 저장된 `theme`을 읽어 같은 `renderTheme()`으로 그리므로 새로고침 후에도 유지.
+- 개념: 이벤트 처리 함수는 "지금 화면이 어떠해야 하는지"를 담은 값(상태)만 바꾸고, 화면 변경은 그 값을 읽는 그리기 함수가 맡음. 상태만 보면 지금 화면을 알 수 있음.
+- 다크 모드 기준:
+  1. 이벤트: 테마 버튼 click.
+  2. 상태 변경: `theme`을 `light` ↔ `dark`로 바꾸고 `localStorage`(브라우저에 값을 저장해 페이지를 닫아도 남게 하는 저장소)에 저장.
+  3. DOM 업데이트: `renderTheme()`이 `theme`을 읽어 `<html>`에 `data-theme="dark"`를 붙이거나 떼고 버튼 글자를 변경 → CSS 변수 값이 바뀌어 전체 색상 변경.
+- 페이지를 다시 열면 저장된 `theme`을 읽어 같은 `renderTheme()`으로 그리므로 새로고침 후에도 유지.
