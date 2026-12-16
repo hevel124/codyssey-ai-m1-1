@@ -9,11 +9,6 @@
 - Projects: GitHub API로 저장소 목록을 불러와 로딩·성공·에러·빈 상태를 화면에 표시, 언어별 필터
 - Contact: 필수값·이메일 형식 검증, 입력 칸 아래 에러 메시지, 제출 성공 메시지
 
-## 배포 URL
-
-- 사이트: https://hevel124.github.io/codyssey-ai-m1-1/
-- 저장소: https://github.com/hevel124/codyssey-ai-m1-1
-
 ## 사용 기술
 
 | 구분 | 내용 |
@@ -25,6 +20,11 @@
 | 확인 브라우저 | Chrome 158 |
 
 외부 라이브러리·아이콘·웹 폰트 사용 없음. 아이콘은 문자(☰ · 🌙 · ☀️ · ↑ · ★)로 표시.
+
+## 배포 URL
+
+- 사이트: https://hevel124.github.io/codyssey-ai-m1-1/
+- 저장소: https://github.com/hevel124/codyssey-ai-m1-1
 
 ## 폴더 구조
 
@@ -46,7 +46,7 @@ $ cd codyssey-ai-m1-1
 
 VS Code에서 폴더를 열고 Live Server 확장의 **Go Live**로 실행. 배포 사이트는 위 URL에서 바로 확인 가능.
 
-개발 환경: VS Code + Live Server. 파일을 저장하면 브라우저가 자동으로 새로 고쳐지는 실시간 개발 환경(아래는 1번 그룹 뼈대 단계의 화면).
+개발 환경: VS Code + Live Server. 파일을 저장하면 브라우저가 자동으로 새로 고쳐지는 실시간 개발 환경.
 
 ![Live Server 실행 화면](screenshots/01-live-server.png)
 
@@ -126,4 +126,4 @@ VS Code에서 폴더를 열고 Live Server 확장의 **Go Live**로 실행. 배�
 2. 상태 변경: `theme`을 `light` ↔ `dark`로 바꾸고 `localStorage`에 저장.
 3. DOM 업데이트: `renderTheme()`이 `theme`을 읽어 `<html>`에 `data-theme="dark"`를 붙이거나 떼고 버튼 글자 변경 → CSS 변수가 바뀌어 전체 색상 변경.
 
-페이지를 다시 열면 저장된 `theme`을 읽어 같은 `renderTheme()`으로 그리므로 새로고침 후에도 유지. React에서는 `useState`가 2번, 다시 그리기가 3번을 맡음.
+페이지를 다시 열면 저장된 `theme`을 읽어 같은 `renderTheme()`으로 그리므로 새로고침 후에도 유지.
